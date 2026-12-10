@@ -13,10 +13,10 @@
         <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime" />
 
-        <PackageReference Include="NodaTime.Serialization.SystemTextJson" Version="1.3.0" />
+        <PackageReference Include="NodaTime.Serialization.SystemTextJson" Version="1.4.0" />
         
         <PackageReference Include="Serilog.Extensions.Logging" />
-        <PackageReference Include="Serilog.Sinks.XUnit" Version="2.0.4" />
+        <PackageReference Include="Serilog.Sinks.XUnit" Version="3.0.19" />
         
         <PackageReference Include="FluentAssertions.Json" Version="8.0.0" />
         

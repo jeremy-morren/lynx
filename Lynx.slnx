@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Lynx/">
+    <Project Path="Lynx.Tests/Lynx.Tests.csproj" />
+    <Project Path="Lynx/Lynx.csproj" />
+  </Folder>
+  <Folder Name="/Lynx/Providers/">
+    <Project Path="Providers/Lynx.Provider.Npgsql/Lynx.Provider.Npgsql.csproj" />
+    <Project Path="Providers/Lynx.Provider.Sqlite/Lynx.Provider.Sqlite.csproj" />
+    <Project Path="Providers/Lynx.Provider.SqlServer/Lynx.Provider.SqlServer.csproj" />
+    <Project Path="Providers/Lynx.Providers.Common/Lynx.Providers.Common.csproj" />
+    <Project Path="Providers/Lynx.Providers.Tests/Lynx.Providers.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Npgsql.BackupRestore/">
+    <Project Path="Npgsql.BackupRestore/Npgsql.BackupRestore.Tests/Npgsql.BackupRestore.Tests.csproj" />
+    <Project Path="Npgsql.BackupRestore/Npgsql.BackupRestore/Npgsql.BackupRestore.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="global.json" />
+    <File Path="key.snk" />
+    <File Path="Readme.md" />
+  </Folder>
+</Solution>
