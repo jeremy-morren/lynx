@@ -14,7 +14,7 @@ public class FullTextSearchTests
     [Fact]
     public void ValueGeneratedColumnsShouldBeIgnored()
     {
-        const string connString = $"{NpgsqlTestHarness.ConnString};Database={nameof(FullTextSearchTests)}";
+        var connString = $"{NpgsqlTestHarness.ConnString};Database={DatabaseNameHelpers.GetDatabaseName()}";
         var options = new DbContextOptionsBuilder<FullTextSearchContext>()
             .UseNpgsql(connString)
             .ConfigureWarnings(x => x.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning))

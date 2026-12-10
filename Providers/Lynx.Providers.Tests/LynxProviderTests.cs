@@ -36,7 +36,7 @@ public class LynxProviderFactoryTests
     [Fact]
     public void SqlServer()
     {
-        const string connString = $"{SqlServerTestHarness.ConnString};Initial Catalog={nameof(LynxProviderFactoryTests)}";
+        var connString = $"{SqlServerTestHarness.ConnString};Initial Catalog={DatabaseNameHelpers.GetDatabaseName()}";
         using var context = new MinimalContext(b => b.UseSqlServer(connString));
         LynxProviderFactory.GetProvider(context)
             .GetService<TestEntity>()
@@ -46,7 +46,7 @@ public class LynxProviderFactoryTests
     [Fact]
     public void Npgsql()
     {
-        const string connString = $"{NpgsqlTestHarness.ConnString};Database={nameof(LynxProviderFactoryTests)}";
+        var connString = $"{NpgsqlTestHarness.ConnString};Database={DatabaseNameHelpers.GetDatabaseName()}";
         using var context = new MinimalContext(b => b.UseNpgsql(connString));
         LynxProviderFactory.GetProvider(context)
             .GetService<TestEntity>()

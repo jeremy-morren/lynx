@@ -96,7 +96,7 @@ public class PgDataDumpTests : PgToolTestsBase
             NoPrivileges = true
         };
         using var ms = new MemoryStream();
-        await PgBackup.BackupAsync(MasterConnString, options, Database, ms);
+        await PgBackup.BackupAsync(MasterConnString, options, database, ms);
         return ms.ToArray();
     }
 }

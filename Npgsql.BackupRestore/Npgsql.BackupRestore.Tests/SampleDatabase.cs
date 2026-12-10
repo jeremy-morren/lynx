@@ -12,8 +12,8 @@ namespace Npgsql.BackupRestore.Tests;
 public static class SampleDatabase
 {
     public const string MasterConnString = "Host=localhost;Username=postgres;Password=postgres";
-    public const string DatabaseName = "pagila";
-    public const string ConnString = $"{MasterConnString};Database={DatabaseName}";
+    public static readonly string DatabaseName = $"pagila_{DatabaseNameHelpers.FrameworkName}";
+    public static readonly string ConnString = $"{MasterConnString};Database={DatabaseName}";
 
     static SampleDatabase()
     {
@@ -95,7 +95,7 @@ public static class SampleDatabase
 
     private static string DownloadSampleDatabase()
     {
-        var filename = Path.Combine(Path.GetTempPath(), "pagila.sql");
+        var filename = Path.Combine(Path.GetTempPath(), $"{DatabaseName}.sql");
         if (File.Exists(filename))
             return filename;
 

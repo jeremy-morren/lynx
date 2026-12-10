@@ -20,7 +20,7 @@ public class PgRestoreTests : PgToolTestsBase
     [InlineData("Backup.tar", null)]
     public async Task RestoreFile(string filename, PgBackupFormat? format)
     {
-        var database = $"{nameof(RestoreFile)}_{filename.Replace('.', '_')}_{format}".ToLowerInvariant();
+        var database = DatabaseNameHelpers.GetDatabaseName([filename.Replace('.', '_'), format!]);
         var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
         
         filename = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestFiles", filename);
@@ -48,7 +48,7 @@ public class PgRestoreTests : PgToolTestsBase
     [InlineData("Backup.tar", null)]
     public async Task RestoreStream(string filename, PgBackupFormat? format)
     {
-        var database = $"{nameof(RestoreStream)}_{filename.Replace('.', '_')}_{format}".ToLowerInvariant();
+        var database = DatabaseNameHelpers.GetDatabaseName([filename.Replace('.', '_'), format!]);
         var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
         
         filename = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestFiles", filename);

@@ -17,8 +17,11 @@ public static class DatabaseNameHelpers
     public static string GetDatabaseName(object[] args, [CallerMemberName] string? callerName = null)
     {
         callerName.ShouldNotBeNullOrEmpty();
-        return $"{callerName}_{string.Join("_", args)}_{GetFrameworkName()}".ToLowerInvariant();
+        return $"{callerName}_{string.Join("_", args)}_{FrameworkName}".ToLowerInvariant();
     }
     
-    private static string GetFrameworkName() => RuntimeInformation.FrameworkDescription.Replace(".NET ", "").Replace(".","_");
+    /// <summary>
+    /// The runtime framework version, used to keep database names unique across target frameworks.
+    /// </summary>
+    public static string FrameworkName { get; } = RuntimeInformation.FrameworkDescription.Replace(".NET ", "").Replace(".","_");
 }

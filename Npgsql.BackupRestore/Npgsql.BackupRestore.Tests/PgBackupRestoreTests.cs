@@ -8,7 +8,7 @@ public class PgBackupRestoreTests : PgToolTestsBase
     {
         var ct = new CancellationTokenSource(TimeSpan.FromSeconds(20)).Token;
         
-        var database = Guid.NewGuid().ToString("N");
+        var database = DatabaseNameHelpers.GetDatabaseName([Guid.NewGuid().ToString("N")]);
         CleanDatabase(database);
         
         var path = Path.GetTempFileName();

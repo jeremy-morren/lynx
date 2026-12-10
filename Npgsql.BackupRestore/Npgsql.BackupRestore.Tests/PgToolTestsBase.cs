@@ -9,8 +9,8 @@ namespace Npgsql.BackupRestore.Tests;
 public class PgToolTestsBase
 {
     protected const string MasterConnString =  SampleDatabase.MasterConnString;
-    protected const string Database = SampleDatabase.DatabaseName;
-    protected const string ConnString = SampleDatabase.ConnString;
+    protected static readonly string Database = SampleDatabase.DatabaseName;
+    protected static readonly string ConnString = SampleDatabase.ConnString;
 
     static PgToolTestsBase()
     {

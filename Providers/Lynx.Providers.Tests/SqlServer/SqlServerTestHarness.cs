@@ -11,7 +11,7 @@ public sealed class SqlServerTestHarness : ITestHarness
 
     public SqlServerTestHarness(object[] database)
     {
-        _database = string.Join('_', database).ToLowerInvariant();
+        _database = $"{string.Join('_', database)}_{DatabaseNameHelpers.FrameworkName}".ToLowerInvariant();
 
         DeleteDatabase(_database);
     }

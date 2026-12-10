@@ -81,7 +81,7 @@ public class DocumentStoreQueryTests
                 .FilterByIds(new [] { new { Id1 = 1, Id2 = 2 } }.Take(0))
                 .ShouldBeEmpty();
 
-            //Test dictionary keys
+            // Test dictionary keys
             var keys = context.Query<Alone>().AsEnumerable().Select(context.Model.GetEntityKey).ToList();
             context.Query<Alone>().FilterByIds(keys).Should().HaveCount(keys.Count);
         }
@@ -181,9 +181,9 @@ public class DocumentStoreQueryTests
     [Fact]
     public void FilterByStrongId()
     {
-        //Use Npgsql, where EF.Property<object> doesn't work with StrongId
+        // Use Npgsql, where EF.Property<object> doesn't work with StrongId
 
-        const string connString = "Host=localhost;Port=5432;Database=lynx;Username=postgres;Password=postgres";
+        var connString = $"Host=localhost;Port=5432;Database={DatabaseNameHelpers.GetDatabaseName()};Username=postgres;Password=postgres";
 
         var options = new DbContextOptionsBuilder()
             .UseNpgsql(connString)
