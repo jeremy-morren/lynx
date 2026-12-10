@@ -32,10 +32,18 @@ public class PgBackupTests(ITestOutputHelper output) : PgToolTestsBase
             options.FileName = null;
             using var ms = new MemoryStream();
             await PgBackup.BackupAsync(MasterConnString, options, Database, ms, ct);
-            ms.Length.ShouldBe(new FileInfo(file).Length);
-            
-            if (options.SchemaOnly)
-                ms.ToArray().ShouldBeEquivalentTo(await File.ReadAllBytesAsync(file, ct));
+            if (options.Format == PgBackupFormat.Plain)
+            {
+                // Plain dumps contain a random \restrict key, so compare the content without it
+                ReadPlainDump(ms.ToArray()).ShouldBe(ReadPlainDump(await File.ReadAllBytesAsync(file, ct)));
+            }
+            else
+            {
+                ms.Length.ShouldBe(new FileInfo(file).Length);
+
+                if (options.SchemaOnly)
+                    ms.ToArray().ShouldBeEquivalentTo(await File.ReadAllBytesAsync(file, ct));
+            }
             
             var kb = new FileInfo(file).Length / 1024d;
             output.WriteLine($"{kb:#,0.##} KiB");

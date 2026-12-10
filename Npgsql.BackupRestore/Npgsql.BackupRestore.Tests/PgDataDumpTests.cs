@@ -56,7 +56,7 @@ public class PgDataDumpTests : PgToolTestsBase
                     PgDataDump.Restore(outConnString, ms, bufferSize);
 
                 // Ensure that the restored database has same data as original
-                (await DumpDatabase(outDatabase)).ShouldBeEquivalentTo(data);
+                (await DumpDatabase(outDatabase)).ShouldBe(data);
 
                 // Backing up the restored database should be equivalent to original
                 using var finalBackup = new MemoryStream();
@@ -84,10 +84,11 @@ public class PgDataDumpTests : PgToolTestsBase
         };
         using var ms = new MemoryStream();
         await PgBackup.BackupAsync(MasterConnString, options, Database, ms);
-        return Encoding.UTF8.GetString(ms.ToArray());
+        // pg_dump writes CRLF to stdout on Windows, which would end up in function bodies when the schema is executed
+        return Encoding.UTF8.GetString(ms.ToArray()).ReplaceLineEndings("\n");
     }
 
-    private static async Task<byte[]> DumpDatabase(string database)
+    private static async Task<string> DumpDatabase(string database)
     {
         var options = new PgBackupOptions()
         {
@@ -97,6 +98,6 @@ public class PgDataDumpTests : PgToolTestsBase
         };
         using var ms = new MemoryStream();
         await PgBackup.BackupAsync(MasterConnString, options, database, ms);
-        return ms.ToArray();
+        return ReadPlainDump(ms.ToArray());
     }
 }

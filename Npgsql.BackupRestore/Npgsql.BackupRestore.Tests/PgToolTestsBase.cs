@@ -1,5 +1,7 @@
 ﻿using System.Data;
 using System.Diagnostics.CodeAnalysis;
+using System.IO.Compression;
+using System.Text;
 using System.Text.RegularExpressions;
 using Npgsql.BackupRestore.Commands;
 
@@ -30,23 +32,41 @@ public class PgToolTestsBase
         return optionNames;
     }
 
+    /// <summary>
+    /// Removes the <c>\restrict</c> and <c>\unrestrict</c> psql meta-commands that pg_dump (17.6+, 16.10+, etc.)
+    /// writes to plain dumps. Only psql understands them, and the key in them is random for every dump.
+    /// </summary>
+    protected static string StripRestrictCommands(string sql) =>
+        Regex.Replace(sql, @"^\\(un)?restrict .*(\r?\n)?", "", RegexOptions.Multiline);
+
+    /// <summary>
+    /// Reads a plain dump, decompressing it if it is gzipped, without the <c>\restrict</c> commands
+    /// </summary>
+    protected static string ReadPlainDump(byte[] dump)
+    {
+        using var input = new MemoryStream(dump);
+        using Stream stream = dump is [0x1f, 0x8b, ..] ? new GZipStream(input, CompressionMode.Decompress) : input;
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        return StripRestrictCommands(reader.ReadToEnd());
+    }
+
     protected static object? ExecuteScalar(string connString, string sql)
     {
         using var conn = new NpgsqlConnection(connString);
         if (conn.State != ConnectionState.Open)
             conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = sql;
+        cmd.CommandText = StripRestrictCommands(sql);
         return cmd.ExecuteScalar();
     }
-    
+
     protected static void ExecuteNonQuery(string connString, string sql)
     {
         using var conn = new NpgsqlConnection(connString);
         if (conn.State != ConnectionState.Open)
             conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = sql;
+        cmd.CommandText = StripRestrictCommands(sql);
         cmd.ExecuteNonQuery();
     }
     

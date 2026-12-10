@@ -13,7 +13,7 @@ public sealed class NpgsqlTestHarness : ITestHarness
 
     public NpgsqlTestHarness(object[] database)
     {
-        _database = $"{string.Join('_', database)}_{DatabaseNameHelpers.FrameworkName}".ToLowerInvariant();
+        _database = DatabaseNameHelpers.WithFrameworkName(string.Join('_', database));
         DeleteDatabase(_database);
 
         var builder = new NpgsqlDataSourceBuilder($"{ConnString};Database={_database}");

@@ -12,7 +12,7 @@ namespace Npgsql.BackupRestore.Tests;
 public static class SampleDatabase
 {
     public const string MasterConnString = "Host=localhost;Username=postgres;Password=postgres";
-    public static readonly string DatabaseName = $"pagila_{DatabaseNameHelpers.FrameworkName}";
+    public static readonly string DatabaseName = DatabaseNameHelpers.WithFrameworkName("pagila");
     public static readonly string ConnString = $"{MasterConnString};Database={DatabaseName}";
 
     static SampleDatabase()
