@@ -37,6 +37,18 @@ internal static class PgTableReader
     }
 
     /// <summary>
+    /// Gets the current values of all sequences
+    /// </summary>
+    public static List<PgSequence> GetSequences(NpgsqlConnection connection) =>
+        Read(connection, GetSequencesSql, PgSequence.FromReader);
+
+    /// <summary>
+    /// Gets the current values of all sequences
+    /// </summary>
+    public static Task<List<PgSequence>> GetSequencesAsync(NpgsqlConnection connection, CancellationToken ct) =>
+        ReadAsync(connection, GetSequencesSql, PgSequence.FromReader, ct);
+
+    /// <summary>
     /// Merges dependencies and columns into tables, and sorts tables in order that they can be restored
     /// </summary>
     private static List<PgTableGraph> Merge(List<PgTableGraph> tables, List<Dependency> dependencies, List<Column> columns)
@@ -120,6 +132,16 @@ internal static class PgTableReader
                                            AND table_schema !~ ALL ('{^pg_,^information_schema$}') -- exclude system schemas
                                          order by table_schema, table_name, ordinal_position;
                                          """;
+
+    private const string GetSequencesSql = """
+                                           SELECT schemaname AS "Schema",
+                                                  sequencename AS "Sequence",
+                                                  last_value AS "LastValue", -- null if the sequence has not been used
+                                                  start_value AS "StartValue"
+                                           FROM pg_catalog.pg_sequences
+                                           WHERE schemaname !~ ALL ('{^pg_,^information_schema$}') -- exclude system schemas
+                                           ORDER BY "Schema", "Sequence";
+                                           """;
 
     #endregion
 

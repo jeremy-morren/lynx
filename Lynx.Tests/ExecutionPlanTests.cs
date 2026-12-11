@@ -36,7 +36,7 @@ public class ExecutionPlanTests(ITestOutputHelper output)
     [Fact]
     public void GetExecutionPlanNpgsql()
     {
-        const string connStr = "Host=localhost;Username=postgres;Password=postgres";
+        const string connStr = "Host=localhost;Username=postgres;Password=postgres;Command Timeout=0";
         var dbName = DatabaseNameHelpers.GetDatabaseName();
 
         DropDatabase();

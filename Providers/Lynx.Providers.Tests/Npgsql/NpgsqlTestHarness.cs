@@ -37,7 +37,7 @@ public sealed class NpgsqlTestHarness : ITestHarness
         DeleteDatabase(_database);
     }
 
-    public const string ConnString = "Host=localhost;Username=postgres;Password=postgres;Include Error Detail=true";
+    public const string ConnString = "Host=localhost;Username=postgres;Password=postgres;Include Error Detail=true;Command Timeout=0";
 
     private static void DeleteDatabase(string dbName)
     {

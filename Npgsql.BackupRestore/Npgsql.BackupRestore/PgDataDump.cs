@@ -11,7 +11,7 @@ namespace Npgsql.BackupRestore;
 /// <remarks>
 /// Uses a C# implementation of the pg_dump tool and the COPY command to dump the data.
 /// Data is written as a series of segments, with the length delimited by a 16-bit integer.
-/// Format: <c>Schema|Table|Data</c>
+/// Format: <c>Schema|Table|Data</c> for each table, followed by the current value of each sequence.
 /// </remarks>
 [PublicAPI]
 public static class PgDataDump
@@ -62,6 +62,10 @@ public static class PgDataDump
                 cancellationToken);
             await writer.CopyFromStreamAsync(data, segmentSize, cancellationToken);
         }
+
+        // Sequences are written after tables, so that they are restored after the data
+        foreach (var s in await PgTableReader.GetSequencesAsync(connection, cancellationToken))
+            await writer.WriteStringAsync(s.ToJson(), cancellationToken);
     }
 
     /// <summary>
@@ -100,6 +104,10 @@ public static class PgDataDump
             using var data = connection.BeginRawBinaryCopy(t.GetCopyStdOutCommand());
             writer.CopyFromStream(data, segmentSize);
         }
+
+        // Sequences are written after tables, so that they are restored after the data
+        foreach (var s in PgTableReader.GetSequences(connection))
+            writer.WriteString(s.ToJson());
     }
 
     #endregion
@@ -133,9 +141,15 @@ public static class PgDataDump
         var reader = new DataDumpReader(input);
         while (true)
         {
-            var table = PgTable.FromJson(await reader.ReadStringAsync(cancellationToken));
-            if (table == null)
+            var json = await reader.ReadStringAsync(cancellationToken);
+            if (json == null)
                 break;
+            if (PgSequence.IsSequence(json))
+            {
+                await PgSequence.FromJson(json).RestoreAsync(connection, cancellationToken);
+                continue;
+            }
+            var table = PgTable.FromJson(json)!;
             await using var writer = await connection.BeginRawBinaryCopyAsync(table.GetCopyStdInCommand(), cancellationToken);
             var stream = reader.CreateStream(bufferSize);
             await stream.CopyToAsync(writer, cancellationToken);
@@ -164,9 +178,15 @@ public static class PgDataDump
         var reader = new DataDumpReader(input);
         while (true)
         {
-            var table = PgTable.FromJson(reader.ReadString());
-            if (table == null)
+            var json = reader.ReadString();
+            if (json == null)
                 break;
+            if (PgSequence.IsSequence(json))
+            {
+                PgSequence.FromJson(json).Restore(connection);
+                continue;
+            }
+            var table = PgTable.FromJson(json)!;
             using var writer = connection.BeginRawBinaryCopy(table.GetCopyStdInCommand());
             var stream = reader.CreateStream(bufferSize);
             stream.CopyTo(writer);

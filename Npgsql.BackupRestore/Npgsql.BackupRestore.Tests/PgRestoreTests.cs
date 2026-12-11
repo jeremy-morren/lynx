@@ -21,12 +21,14 @@ public class PgRestoreTests : PgToolTestsBase
     public async Task RestoreFile(string filename, PgBackupFormat? format)
     {
         var database = DatabaseNameHelpers.GetDatabaseName([filename.Replace('.', '_'), format!]);
-        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
         
         filename = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestFiles", filename);
         File.Exists(filename).ShouldBeTrue();
 
         CleanDatabase(database);
+
+        // Start the timeout after setup, since creating and dropping databases can be slow
+        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
 
         var options = new PgRestoreOptions()
         {
@@ -49,12 +51,14 @@ public class PgRestoreTests : PgToolTestsBase
     public async Task RestoreStream(string filename, PgBackupFormat? format)
     {
         var database = DatabaseNameHelpers.GetDatabaseName([filename.Replace('.', '_'), format!]);
-        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
         
         filename = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestFiles", filename);
         File.Exists(filename).ShouldBeTrue();
 
         CleanDatabase(database);
+
+        // Start the timeout after setup, since creating and dropping databases can be slow
+        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token;
 
         var options = new PgRestoreOptions()
         {

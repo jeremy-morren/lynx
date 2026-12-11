@@ -183,7 +183,7 @@ public class DocumentStoreQueryTests
     {
         // Use Npgsql, where EF.Property<object> doesn't work with StrongId
 
-        var connString = $"Host=localhost;Port=5432;Database={DatabaseNameHelpers.GetDatabaseName()};Username=postgres;Password=postgres";
+        var connString = $"Host=localhost;Port=5432;Database={DatabaseNameHelpers.GetDatabaseName()};Username=postgres;Password=postgres;Command Timeout=0";
 
         var options = new DbContextOptionsBuilder()
             .UseNpgsql(connString)

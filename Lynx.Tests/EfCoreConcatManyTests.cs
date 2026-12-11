@@ -14,7 +14,7 @@ public class EfCoreConcatManyTests
     public void ConcatManyQueriesShouldSucceed(int count)
     {
         var databaseName = DatabaseNameHelpers.GetDatabaseName([count]);
-        var connString = $"Host=localhost;Database={databaseName};Username=postgres;Password=postgres;";
+        var connString = $"Host=localhost;Database={databaseName};Username=postgres;Password=postgres;Command Timeout=0";
 
         var options = new DbContextOptionsBuilder<TestContext>()
             .UseNpgsql(connString)

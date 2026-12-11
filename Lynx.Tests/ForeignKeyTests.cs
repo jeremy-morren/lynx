@@ -138,7 +138,7 @@ public class ForeignKeyTests
         }
     }
 
-    internal const string ConnString = "Host=localhost;Username=postgres;Password=postgres;Include Error Detail=true";
+    internal const string ConnString = "Host=localhost;Username=postgres;Password=postgres;Include Error Detail=true;Command Timeout=0";
 
     [Theory]
     [InlineData(false, false)]

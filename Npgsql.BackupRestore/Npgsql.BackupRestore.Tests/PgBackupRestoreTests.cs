@@ -6,10 +6,11 @@ public class PgBackupRestoreTests : PgToolTestsBase
     [MemberData(nameof(GetBackupOptions))]
     public async Task RoundTrip(PgBackupOptions options)
     {
-        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(20)).Token;
-        
         var database = DatabaseNameHelpers.GetDatabaseName([Guid.NewGuid().ToString("N")]);
         CleanDatabase(database);
+
+        // Start the timeout after setup, since creating and dropping databases can be slow
+        var ct = new CancellationTokenSource(TimeSpan.FromSeconds(20)).Token;
         
         var path = Path.GetTempFileName();
         DeleteFileOrDirectory(path);
